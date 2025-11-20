@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clear VigorCoach Storage</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 0;
+            display: block;
+            width: 100%;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+        .info {
+            background: #e3f2fd;
+            border: 1px solid #bbdefb;
+            color: #0d47a1;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+        pre {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            border: 1px solid #e9ecef;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>VigorCoach Debug Tool</h1>
+
+        <div class="warning">
+            <strong>Warning:</strong> This will clear all stored user data in your browser for VigorCoach.
+        </div>
+
+        <button onclick="clearStorage()">Clear All VigorCoach Data</button>
+        <button onclick="showCurrentData()">Show Current Data</button>
+        <button onclick="createSampleData()">Create Sample User Data</button>
+
+        <div id="output"></div>
+
+        <div class="info">
+            <p><strong>Usage Instructions:</strong></p>
+            <ol>
+                <li>Click "Clear All VigorCoach Data" to remove any corrupted data</li>
+                <li>Go back to VigorCoach and try registering again</li>
+                <li>If problems persist, use "Create Sample User Data" for testing</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        function clearStorage() {
+            // Clear VigorCoach specific items
+            localStorage.removeItem('isAuthenticated');
+            localStorage.removeItem('userData');
+            localStorage.removeItem('userEmail');
+            localStorage.removeItem('token');
+
+            document.getElementById('output').innerHTML = `
+                <div class="success">
+                    <strong>Success!</strong> All VigorCoach data has been cleared from localStorage.
+                    <br><br>
+                    You can now go back to VigorCoach and register fresh.
+                </div>
+            `;
+        }
+
+        function showCurrentData() {
+            const data = {
+                isAuthenticated: localStorage.getItem('isAuthenticated'),
+                userData: localStorage.getItem('userData'),
+                userEmail: localStorage.getItem('userEmail'),
+                token: localStorage.getItem('token')
+            };
+
+            document.getElementById('output').innerHTML = `
+                <div class="info">
+                    <strong>Current VigorCoach Data:</strong>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                </div>
+            `;
+        }
+
+        function createSampleData() {
+            const sampleUser = {
+                id: "sample-user-123",
+                name: "John Doe",
+                email: "john.doe@example.com",
+                phone: "+1234567890",
+                age: 30,
+                height: 175,
+                weight: 70,
+                bmi: 22.9,
+                bmiCategory: "Normal weight",
+                fitnessGoal: "muscle-gain",
+                accidentHistory: [
+                    {
+                        type: "Knee Injury",
+                        description: "Sports-related knee injury from football",
+                        date: "2023-01-15",
+                        recoveryStatus: "Recovered",
+                        restrictions: ["No high-impact activities"]
+                    }
+                ],
+                allergies: [
+                    {
+                        type: "Food",
+                        allergen: "Peanuts",
+                        severity: "Severe",
+                        description: "Severe allergic reaction to peanuts"
+                    }
+                ],
+                registeredAt: new Date().toISOString()
+            };
+
+            localStorage.setItem('isAuthenticated', 'true');
+            localStorage.setItem('userData', JSON.stringify(sampleUser));
+            localStorage.setItem('userEmail', sampleUser.email);
+
+            document.getElementById('output').innerHTML = `
+                <div class="success">
+                    <strong>Sample Data Created!</strong>
+                    <br><br>
+                    You can now go to VigorCoach and it should load with sample user data.
+                    <br><br>
+                    <strong>Sample User:</strong>
+                    <pre>${JSON.stringify(sampleUser, null, 2)}</pre>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
